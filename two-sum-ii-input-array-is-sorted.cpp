@@ -1,0 +1,20 @@
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& numbers, int target) {
+        int low = 0;
+        int high = numbers.size()-1;
+        int n=numbers.size();
+        while(low<high){
+             if(numbers[low] + numbers[high] ==target){
+                return {low+1,high+1};
+             }
+             if(target> numbers[low]+numbers[high]){
+                low++;
+             }
+             if(target<numbers[low]+numbers[high]){
+                high--;
+             }
+        }
+        return {};
+    }
+};
